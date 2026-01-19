@@ -1,4 +1,4 @@
 class QuotesLocator:
-    AUTHOR = 'small.author'
-    CONTENT = 'span.text'
-    TAG = 'div.tags a.tag'
+   CONTENT =  'span.content'
+   AUTHOR_LOCATOR = 'span.author'
+   TAG_LOCATOR = 'span.tag'

@@ -1,4 +1,5 @@
 from locators.quote_locators import QuotesLocator
+from selenium.webdriver.common.by import By
 
 class QuoteParser:
     """
@@ -15,14 +16,14 @@ class QuoteParser:
     @property
     def content(self):
         locator = QuotesLocator.CONTENT
-        return self.parent.select_one(locator).string
+        return self.parent.find_element(By.CSS_SELECTOR ,locator).text
 
     @property
     def author(self):
-        locator = QuotesLocator.AUTHOR
-        return self.parent.select_one(locator).string
+        locator = QuotesLocator.AUTHOR_LOCATOR
+        return self.parent.find_element(By.CSS_SELECTOR ,locator).text
 
     @property
     def tags(self):
         locator = QuotesLocator.TAG
-        return [e.string for e in self.parent.select_all(locator)]
+        return self.parent.find_elements(By.CSS_SELECTOR ,locator)
